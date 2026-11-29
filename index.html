@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Thiệp mời kỷ yếu 12A3 – THPT Xuân Khanh</title>
-<meta name="description" content="Tung mũ nào! Mời bạn tham dự buổi chụp kỷ yếu lớp 12A3 – THPT Xuân Khanh, ngày 24/01/2027.">
+<meta name="description" content="Tung mũ nào! Thân mời đến chung vui buổi chụp kỷ yếu lớp 12A3 – THPT Xuân Khanh, ngày 24/01/2027.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thiệp mời kỷ yếu lớp 12A3 – THPT Xuân Khanh">
-<meta property="og:description" content="Tung mũ nào! Mời bạn tham dự buổi chụp kỷ yếu ngày 24/01/2027.">
+<meta property="og:description" content="Tung mũ nào! Thân mời đến chung vui buổi chụp kỷ yếu lớp 12A3, ngày 24/01/2027.">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 
 <script>
 tailwind.config = {
@@ -22,7 +22,7 @@ tailwind.config = {
       dark: { 900:'#0b0c10', 800:'#12141d', 700:'#1a1d28', glass:'rgba(18,20,29,0.75)' },
       blush: '#f4b6cb', lilac: '#c4b6f2'
     },
-    fontFamily: { cinzel:['Cinzel','serif'], montserrat:['Montserrat','sans-serif'], script:['Pinyon Script','cursive'], pac:['Pacifico','cursive'] }
+    fontFamily: { cinzel:['Playfair Display','Georgia','Times New Roman','serif'], montserrat:['Montserrat','Arial','sans-serif'], script:['Dancing Script','Pacifico','cursive'], pac:['Pacifico','Dancing Script','cursive'] }
   } }
 }
 </script>
@@ -108,6 +108,51 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 @media(min-width:768px){.ky-photo{flex-basis:215px}.flow{padding:12px calc(50% - 107px)}}
 @media(min-width:1024px){.ky-photo{flex-basis:240px}.flow{padding:12px calc(50% - 120px)}.field{font-size:.85rem;padding:.7rem .9rem}.opt span{font-size:.82rem}}
 @media(max-height:560px){.slide-card{padding:.9rem!important}.envelope{height:180px}}
+@media(max-height:720px){
+  .slide-card{padding:1rem 1.1rem!important}
+  .slide-card>.inline-block{display:none}
+  .slide-card h1{font-size:1.6rem}
+  .slide-card h2{font-size:1.05rem}
+  .slide-card .rg b{font-size:1.15rem}
+  .slide-card .mt-5{margin-top:.7rem}
+  .slide-card .my-4{margin-top:.6rem;margin-bottom:.6rem}
+  #slide0 .relative.w-44{width:8.5rem;height:8.5rem;margin-top:.8rem}
+  #slide0 .lg\:text-left{margin-top:.2rem}
+  #slide1 .bg-dark-800\/80{padding:.65rem!important}
+  #slide1 #dateBig{font-size:1.05rem}
+  #slide1 .grid{max-width:19rem!important}
+  #slide5 h2{font-size:1.9rem}
+}
+/* ===== Menu chọn bản đồ ===== */
+.map-menu{position:fixed;z-index:1250;width:260px;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;
+  background:rgba(22,24,35,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(212,175,55,.45);box-shadow:0 22px 40px -10px rgba(0,0,0,.85),0 0 24px rgba(212,175,55,.14);
+  transform-origin:var(--ox,50%) var(--oy,0%);opacity:0;transform:scale(.6) translateY(var(--ty,-8px));pointer-events:none;
+  transition:opacity .18s ease,transform .28s cubic-bezier(.34,1.56,.64,1)}
+.map-menu[hidden]{display:none}
+.map-menu.show{opacity:1;transform:none;pointer-events:auto}
+.map-menu::before{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:rgba(22,24,35,.96);
+  border:1px solid rgba(212,175,55,.45);transform:rotate(45deg)}
+.map-menu.below::before{top:-7px;border-right:0;border-bottom:0}
+.map-menu.above::before{bottom:-7px;border-left:0;border-top:0}
+.map-menu-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d4af37;padding:4px 8px 6px;opacity:.85}
+.map-opt{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;color:#f3f4f6;text-decoration:none;
+  opacity:0;transform:translateY(6px);transition:background .2s,transform .2s,opacity .25s}
+.map-menu.show .map-opt{opacity:1;transform:none}
+.map-menu.show .map-opt:nth-of-type(2){transition-delay:.05s}
+.map-menu.show .map-opt:nth-of-type(3){transition-delay:.1s}
+.map-opt:hover,.map-opt:focus-visible{background:rgba(212,175,55,.14);outline:none}
+.map-opt:active{transform:scale(.98)}
+.map-ico{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3)}
+.map-txt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
+.map-txt b{font-size:13px;font-weight:600}
+.map-txt small{font-size:10.5px;color:#9ca3af}
+.map-go{color:#d4af37;font-size:15px;transition:transform .2s}
+.map-opt:hover .map-go{transform:translate(2px,-2px)}
+.map-opt.rec .map-txt b::after{content:"Gợi ý";margin-left:6px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:1px 6px;border-radius:99px;background:#d4af37;color:#0b0c10;vertical-align:1px}
+@media(prefers-reduced-motion:reduce){.map-menu,.map-opt{transition:opacity .01s}}
 /* ===== Hiệu ứng thêm ===== */
 .slide-container.active .slide-card>*{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
 .slide-container.active .slide-card>*:nth-child(1){animation-delay:.05s}
@@ -173,6 +218,15 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   </symbol>
 </svg>
 
+<div id="mapMenu" role="menu" aria-label="Chọn ứng dụng bản đồ" class="map-menu" hidden>
+  <p class="map-menu-title">Mở chỉ đường bằng</p>
+  <a role="menuitem" id="mapOptGoogle" target="_blank" rel="noopener" class="map-opt">
+    <span class="map-ico" aria-hidden="true">🗺️</span><span class="map-txt"><b>Google Maps</b><small>Android · iPhone · máy tính</small></span><span class="map-go" aria-hidden="true">↗</span>
+  </a>
+  <a role="menuitem" id="mapOptApple" target="_blank" rel="noopener" class="map-opt">
+    <span class="map-ico" aria-hidden="true">🍎</span><span class="map-txt"><b>Apple Maps</b><small>iPhone · iPad · Mac</small></span><span class="map-go" aria-hidden="true">↗</span>
+  </a>
+</div>
 <canvas id="particleCanvas"></canvas>
 <canvas id="fxCanvas"></canvas>
 <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-gold/10 blur-[120px] pointer-events-none z-0"></div>
@@ -202,9 +256,9 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   <div id="envelopeScreen" class="envelope-wrapper flex flex-col items-center justify-center z-40">
     <div class="rays" aria-hidden="true"></div>
     <div class="text-center mb-6 space-y-1">
-      <p class="font-cinzel text-xs tracking-[0.3em] text-gold/80 uppercase">Trân trọng kính mời</p>
-      <h2 id="guestNameHeader" class="font-script text-3xl sm:text-4xl gold-shimmer">Bạn</h2>
-      <p id="guestTitleHeader" class="text-[11px] text-gray-400 mt-1">Khách mời đặc biệt</p>
+      <p class="font-cinzel text-xs tracking-[0.3em] text-gold/80 uppercase" id="envFrom">Thân mời</p>
+      <h2 id="guestNameHeader" class="font-script text-3xl sm:text-4xl gold-shimmer">Mọi người</h2>
+      <p id="guestTitleHeader" class="text-[11px] text-gray-400 mt-1">đến chung vui cùng lớp <span class="lop"></span></p>
     </div>
     <div id="envelopeObj" class="envelope flex flex-col items-center justify-center">
       <div class="envelope-flap"></div>
@@ -244,9 +298,10 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
       <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto lg:mx-0 my-4 lg:hidden"></div>
       <p class="text-xs md:text-sm text-gray-300 leading-relaxed font-light px-1 lg:px-0 lg:text-base" data-k="loiMoi"></p>
       <div class="py-2 px-4 bg-gold/10 border border-gold/40 rounded-xl mt-4 inline-block max-w-full">
-        <span id="guestNameBody" class="font-script text-2xl text-gold-light gold-glow-text break-words">Bạn</span>
+        <span id="guestNameBody" class="font-script text-2xl text-gold-light gold-glow-text break-words">Mọi người</span>
       </div>
-      <p class="font-pac text-lg text-gold mt-3">— <span data-k="tenGoi"></span></p>
+      <p class="text-xs md:text-sm text-gray-300 leading-relaxed font-light px-1 lg:px-0 lg:text-base mt-3" data-k="loiMoi2"></p>
+      <p class="font-pac text-base text-gold mt-3">Thân mời · <span data-k="tenGoi"></span></p>
       </div>
     </div>
   </section>
@@ -260,7 +315,7 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
       <div class="bg-dark-800/80 p-4 rounded-xl border border-gold/20 my-4">
         <p id="dateBig" class="font-cinzel text-lg md:text-2xl font-semibold text-gold-light"></p>
-        <p class="text-xs text-gray-400 mt-1"><span class="text-gold/70 mr-1" aria-hidden="true">🕒</span> Tập trung lúc <span id="timeBig"></span></p>
+        <p class="text-xs text-gray-400 mt-1"><span class="text-gold/70 mr-1" aria-hidden="true">🕒</span> Hẹn gặp lúc <span id="timeBig"></span></p>
         <p class="text-[11px] text-gray-500 mt-1" data-k="suKien.ten"></p>
       </div>
 
@@ -294,7 +349,7 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
           </div>
         </div>
         <div class="flex gap-2 flex-wrap">
-          <a id="mapBtn" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-dark-900 font-bold text-xs"><span class="mr-1" aria-hidden="true">🧭</span>Chỉ đường</a>
+          <button id="mapBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mapMenu" class="shine flex-1 text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-dark-900 font-bold text-xs"><span class="mr-1" aria-hidden="true">🧭</span>Chỉ đường <span id="mapCaret" class="inline-block ml-0.5 transition-transform duration-300" aria-hidden="true">▾</span></button>
           <button id="calBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-dark-800 border border-gold/40 text-gold text-xs font-semibold"><span class="mr-1" aria-hidden="true">🗓</span>Lưu lịch</button>
         </div>
       </div>
@@ -323,7 +378,7 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
         <button id="albNext" type="button" aria-label="Ảnh sau" class="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-dark-900/80 border border-gold/40 text-gold items-center justify-center hover:bg-gold hover:text-dark-900 transition">›</button>
       </div>
       <div class="flex justify-center gap-1.5 mt-2" id="albumDots"></div>
-      <p class="text-[11px] text-gray-400 mt-4 px-6">Vuốt ngang (hoặc bấm ‹ › trên máy tính) để xem ảnh · Sắp tới sẽ có thêm nhiều khoảnh khắc đẹp của lớp mình</p>
+      <p class="text-[11px] text-gray-400 mt-4 px-6">Vuốt ngang (hoặc bấm ‹ › trên máy tính) để xem ảnh · Sắp tới sẽ có thêm nhiều khoảnh khắc đẹp của lớp</p>
     </div>
   </section>
 
@@ -334,19 +389,19 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
       <div class="inline-block p-2.5 rounded-full bg-gold/10 border border-gold/30"><span class="text-gold text-xl" aria-hidden="true">💌</span></div>
       <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mt-3">Lưu bút & xác nhận</p>
       <h2 class="font-cinzel text-xl font-bold text-white">XÁC NHẬN THAM DỰ</h2>
-      <p class="hidden lg:block text-sm text-gray-300 font-light leading-relaxed mt-4">Cho tụi mình biết bạn có đến được không và để lại đôi dòng chúc thanh xuân. Mỗi lời chúc là một mảnh ghép trong cuốn kỷ yếu của lớp.</p>
+      <p class="hidden lg:block text-sm text-gray-300 font-light leading-relaxed mt-4">Cho lớp biết có đến được không và để lại đôi dòng chúc thanh xuân. Mỗi lời chúc là một mảnh ghép trong cuốn kỷ yếu của lớp.</p>
       </div>
 
       <form id="rsvpForm" class="space-y-3 text-left pt-3 lg:pt-0">
         <div>
-          <label for="rsvpName" class="block text-[11px] text-gray-300 mb-1">Tên của bạn *</label>
-          <input id="rsvpName" class="field" placeholder="Nhập tên của bạn" required maxlength="60">
+          <label for="rsvpName" class="block text-[11px] text-gray-300 mb-1">Họ và tên *</label>
+          <input id="rsvpName" class="field" placeholder="Nhập họ và tên" required maxlength="60">
         </div>
         <div>
-          <span class="block text-[11px] text-gray-300 mb-1">Bạn có tham dự không?</span>
+          <span class="block text-[11px] text-gray-300 mb-1">Có tham dự được không?</span>
           <div class="grid grid-cols-2 gap-2">
-            <label class="opt relative"><input type="radio" name="status" value="Tham gia" checked><span>Mình sẽ đến 🎓</span></label>
-            <label class="opt relative"><input type="radio" name="status" value="Vắng mặt"><span>Tiếc quá, bận rồi</span></label>
+            <label class="opt relative"><input type="radio" name="status" value="Tham gia" checked><span>Chắc chắn sẽ đến 🎓</span></label>
+            <label class="opt relative"><input type="radio" name="status" value="Vắng mặt"><span>Rất tiếc, không đến được</span></label>
           </div>
         </div>
         <div>
@@ -365,9 +420,9 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     <div class="glass-card slide-card custom-scroll w-full rounded-2xl p-6 md:p-8 text-center lg:max-w-3xl">
       <div class="inline-block p-4 rounded-full bg-gold/10 border border-gold/30 my-2"><span class="text-gold text-3xl" aria-hidden="true">🥂</span></div>
       <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase">Lời cảm ơn</p>
-      <h2 class="font-pac text-4xl gold-shimmer mt-2 leading-snug">Hẹn gặp bạn!</h2>
+      <h2 class="font-pac text-4xl gold-shimmer mt-2 leading-snug">Hẹn gặp lại!</h2>
       <p class="text-xs text-gray-300 leading-relaxed font-light px-2 mt-3">
-        Cảm ơn bạn đã xem thiệp mời. Sự hiện diện và lời chúc của bạn là mảnh ghép tuyệt vời cho kỷ niệm thanh xuân của tập thể <span class="lop"></span>!
+        Cảm ơn mọi người đã xem thiệp mời. Sự hiện diện và lời chúc của mọi người là mảnh ghép tuyệt vời cho kỷ niệm thanh xuân của mình và lớp <span class="lop"></span>!
       </p>
       <div class="pt-5 space-y-2">
         <button id="tossBtn" type="button" class="shine w-full py-3 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-blush text-dark-900 font-bold text-sm shadow-lg">🎓 Tung mũ nào!</button>
@@ -391,27 +446,36 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 <script>
 // ===== 1. THÔNG TIN THIỆP =====
 const INVITE_DATA = {
-  hoTen: "Tập Thể Lớp 12A3",
-  tenGoi: "12A3",
+  nguoiMoi: "Nguyễn Quang Trụ", // Tên người mời mặc định, ví dụ "Minh Anh". Mỗi người có thể tự đặt tên mình qua link: ...index.html?from=Minh%20Anh
+  hoTen: "",
+  tenGoi: "",
   lop: "12A3",
   truong: "THPT Xuân Khanh",
   nienKhoa: "2024 – 2027",
   anhChinh: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
   suKien: {
     ten: "Buổi chụp ảnh kỷ yếu",
-    ngayGio: "2027-01-24T07:30:00+07:00",
-    diaDiem: "Trường THPT Xuân Khanh",
-    diaChi: "THPT Xuân Khanh, Sơn Tây, Hà Nội",
-    banDo: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("THPT Xuân Khanh, Sơn Tây, Hà Nội")
+    ngayGio: "2027-01-24T10:00:00+07:00",
+    diaDiem: "Trường THPT Xuân Khanh (cơ sở mới)",
+    diaChi: "Cơ sở mới · bấm “Chỉ đường” để mở vị trí trên bản đồ",
+    mapGoogle: "https://maps.app.goo.gl/uu72bBDD4CX24d6f9",
+    mapApple: "https://maps.apple/p/-BhxZm_o7zDinx"
   },
+  gioMoi: "10:00 – 11:00", // khung giờ mời khách (bạn bè, người thân, thầy cô)
   lichTrinh: [
-    { gio: "07:30", viec: "Tập trung, điểm danh & chỉnh trang phục" },
-    { gio: "08:15", viec: "Chụp ảnh tập thể lớp, thầy cô & gia đình" },
-    { gio: "10:00", viec: "Chụp ảnh nhóm nhỏ, bạn bè & chân dung cá nhân" },
-    { gio: "13:30", viec: "Chụp concept chiều & lưu giữ khoảnh khắc tự do" }
+    { gio: "07:00", viec: "Tập trung tại trường, mặc vest / áo dài" },
+    { gio: "07:30 – 08:30", viec: "Chụp tập thể áo dài, vest, cử nhân tại sân trường" },
+    { gio: "08:30 – 10:00", viec: "Chụp đơn, nhóm nhỏ & cá nhân" },
+    { gio: "10:00 – 11:00", viec: "Chụp cùng bạn bè, người thân, thầy cô & chụp nhóm", noiBat: true },
+    { gio: "11:00 – 11:30", viec: "Chụp tập thể trong lớp học (áo dài, vest)" },
+    { gio: "11:30 – 13:00", viec: "Dọn dẹp, thay đồ, ăn uống, nghỉ ngơi" },
+    { gio: "13:00 – 17:30", viec: "Chụp concept thanh xuân tại trường" },
+    { gio: "17:30", viec: "Dọn dẹp, kết thúc buổi chụp" }
   ],
-  trangPhuc: "Áo dài / vest / sơ mi chỉn chu buổi sáng và trang phục tự do rạng rỡ buổi chiều!",
-  loiMoi: "Thanh xuân là những ngày chỉ đến một lần. Tụi mình rất mong có bạn cùng xuất hiện trong buổi chụp ảnh kỷ yếu để lưu giữ thật nhiều nụ cười đáng nhớ.",
+  trangPhuc: "Trang phục tự do, chỉ cần xuất hiện thật rạng rỡ!",
+  xungHo: "Mình", // cách tự xưng khi không có tên người mời; đổi thành "Em" / "Tôi" nếu muốn
+  loiMoi: "",
+  loiMoi2: "đến chung vui trong buổi chụp ảnh kỷ yếu lớp 12A3, để cùng lưu giữ thật nhiều nụ cười đáng nhớ.",
   loiNhan: "Thanh xuân không có nếu như — chỉ có những ngày ta đã sống hết mình.",
   album: [
     "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=80",
@@ -429,11 +493,21 @@ const GUEST_DB = {
 };
 
 // Google Apps Script nhận lời chúc (để trống nếu chưa dùng)
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6raL-pkUGsCLztZe_miOatlK0WeS5_hp0uI97MHR9G245cMj3tQqyrXS0TvggIShusg/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkChapmBjMbqkHCg21EprrDHFQbY9nn34qiORrJizzCHCkg59XeZ5wHYlvpFM69hPSxg/exec";
+
+const $ = id => document.getElementById(id);
+// Người mời: lấy từ link ?from=Tên (mỗi bạn trong lớp tự gửi link riêng của mình)
+const _q = new URLSearchParams(location.search);
+const fromParam = (_q.get("from") || _q.get("moi") || "").replace(/\s+/g, " ").trim().slice(0, 40);
+if (fromParam) INVITE_DATA.nguoiMoi = fromParam;
+const inviter = INVITE_DATA.nguoiMoi;
+INVITE_DATA.hoTen = inviter || "Lớp " + INVITE_DATA.lop;
+INVITE_DATA.tenGoi = inviter || "Lớp " + INVITE_DATA.lop;
+INVITE_DATA.loiMoi = "Thanh xuân là những ngày chỉ đến một lần. " + (inviter || INVITE_DATA.xungHo) + " xin thân mời";
+if (inviter) { $("envFrom").textContent = inviter + " thân mời"; document.title = "Thiệp mời kỷ yếu của " + inviter + " · " + INVITE_DATA.lop; }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = id => document.getElementById(id);
-const state = { current: -1, total: 6, playing: false, guest: { name: "Bạn", title: "Khách mời đặc biệt", known: false } };
+const state = { current: -1, total: 6, playing: false, guest: { name: "Mọi người", title: "đến chung vui cùng lớp " + INVITE_DATA.lop, known: false } };
 const codeParam = (new URLSearchParams(location.search).get("code") || "").trim();
 
 // ===== 2. ĐỔ DỮ LIỆU =====
@@ -443,19 +517,77 @@ document.querySelectorAll(".lop").forEach(el => el.textContent = INVITE_DATA.lop
 const years = String(INVITE_DATA.nienKhoa).match(/\d{4}/g);
 if (years) document.querySelectorAll(".yr").forEach(el => el.textContent = years[years.length - 1]);
 $("mainAvatar").src = INVITE_DATA.anhChinh;
-$("mapBtn").href = INVITE_DATA.suKien.banDo;
+// ----- Menu chọn bản đồ -----
+(function () {
+  const btn = $("mapBtn"), menu = $("mapMenu"), caret = $("mapCaret");
+  const g = INVITE_DATA.suKien.mapGoogle, a = INVITE_DATA.suKien.mapApple;
+  if (!g && !a) { btn.style.display = "none"; return; }
+  const og = $("mapOptGoogle"), oa = $("mapOptApple");
+  if (g) og.href = g; else og.style.display = "none";
+  if (a) oa.href = a; else oa.style.display = "none";
+  // Gợi ý theo thiết bị: iPhone/iPad/Mac -> Apple Maps lên đầu
+  const apple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const rec = apple && a ? oa : og;
+  if (g && a) { rec.classList.add("rec"); if (rec === oa) menu.insertBefore(oa, og); }
+  let hideTimer = null;
+  function place() {
+    const r = btn.getBoundingClientRect(), mw = Math.min(260, innerWidth - 24), mh = menu.offsetHeight || 150;
+    let left = r.left + r.width / 2 - mw / 2;
+    left = Math.max(12, Math.min(left, innerWidth - mw - 12));
+    const below = innerHeight - r.bottom - 12 >= mh + 10 || r.top < mh + 20;
+    menu.classList.toggle("below", below); menu.classList.toggle("above", !below);
+    menu.style.left = left + "px";
+    menu.style.top = (below ? r.bottom + 10 : r.top - mh - 10) + "px";
+    const cx = r.left + r.width / 2 - left;
+    menu.style.setProperty("--ax", cx + "px");
+    menu.style.setProperty("--ox", cx + "px");
+    menu.style.setProperty("--oy", below ? "0%" : "100%");
+    menu.style.setProperty("--ty", below ? "-8px" : "8px");
+  }
+  function open() {
+    clearTimeout(hideTimer);
+    menu.hidden = false; menu.style.width = Math.min(260, innerWidth - 24) + "px";
+    place();
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("show")));
+    btn.setAttribute("aria-expanded", "true"); caret.style.transform = "rotate(180deg)";
+    const first = menu.querySelector(".map-opt:not([style*='none'])"); if (first && document.activeElement === btn) setTimeout(() => {}, 0);
+  }
+  function close(refocus) {
+    menu.classList.remove("show");
+    btn.setAttribute("aria-expanded", "false"); caret.style.transform = "";
+    hideTimer = setTimeout(() => { menu.hidden = true; }, 220);
+    if (refocus) btn.focus();
+  }
+  const isOpen = () => !menu.hidden && menu.classList.contains("show");
+  btn.addEventListener("click", e => { e.stopPropagation(); isOpen() ? close() : open(); });
+  menu.addEventListener("click", e => { if (e.target.closest(".map-opt")) setTimeout(() => close(), 120); });
+  document.addEventListener("pointerdown", e => { if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { e.stopPropagation(); close(true); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const items = [...menu.querySelectorAll(".map-opt")].filter(x => x.style.display !== "none");
+      const i = items.indexOf(document.activeElement);
+      items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    }
+  }, true);
+  addEventListener("resize", () => { if (isOpen()) place(); });
+  document.addEventListener("scroll", () => { if (isOpen()) close(); }, true);
+  window.closeMapMenu = () => { if (isOpen()) close(); };
+})();
 
 const evDate = new Date(INVITE_DATA.suKien.ngayGio);
 const vn = new Date(evDate.getTime() + 7 * 3600000); // luôn hiển thị theo giờ VN
 const thuFull = ["CHỦ NHẬT","THỨ HAI","THỨ BA","THỨ TƯ","THỨ NĂM","THỨ SÁU","THỨ BẢY"];
 $("dateBig").textContent = `${thuFull[vn.getUTCDay()]}, ${vn.getUTCDate()} THÁNG ${vn.getUTCMonth() + 1}, ${vn.getUTCFullYear()}`;
-$("timeBig").textContent = `${String(vn.getUTCHours()).padStart(2,"0")}:${String(vn.getUTCMinutes()).padStart(2,"0")}`;
+$("timeBig").textContent = INVITE_DATA.gioMoi || `${String(vn.getUTCHours()).padStart(2,"0")}:${String(vn.getUTCMinutes()).padStart(2,"0")}`;
 
 $("scheduleList").innerHTML = INVITE_DATA.lichTrinh.map(it => `
-  <div class="relative">
-    <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-gold border-2 border-dark-900"></div>
-    <span class="text-[10px] font-bold text-gold uppercase">${esc(it.gio)}</span>
-    <p class="text-xs text-white font-medium">${esc(it.viec)}</p>
+  <div class="relative ${it.noiBat ? "rounded-lg bg-gold/10 border border-gold/50 -ml-1 pl-2 pr-2 py-1.5" : ""}">
+    <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-gold border-2 border-dark-900 ${it.noiBat ? "ring-4 ring-gold/30" : ""}"></div>
+    <span class="text-[10px] font-bold text-gold uppercase">${esc(it.gio)}${it.noiBat ? " · giờ đón khách" : ""}</span>
+    <p class="text-xs ${it.noiBat ? "text-white font-semibold" : "text-gray-200 font-medium"}">${esc(it.viec)}</p>
   </div>`).join("");
 
 // Chấm tiến trình
@@ -557,6 +689,7 @@ const prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
 function goToSlide(n) {
   if (n < 0 || n >= state.total) return;
   state.current = n;
+  if (window.closeMapMenu) window.closeMapMenu();
   for (let i = 0; i < state.total; i++) {
     $("slide" + i).className = "slide-container " + (i === n ? "active" : i < n ? "exit-left" : "exit-right");
   }
@@ -611,6 +744,7 @@ $("stage").addEventListener("touchend", e => {
 // Tab ở slide 2
 const tabs = document.querySelectorAll(".tab");
 function selectTab(id) {
+  if (window.closeMapMenu) window.closeMapMenu();
   tabs.forEach(t => {
     const on = t.dataset.tab === id;
     t.className = "tab flex-1 py-2 text-[11px] font-semibold rounded-lg transition-all " + (on ? "bg-gold text-dark-900 shadow" : "text-gray-400 hover:text-gold");
@@ -667,11 +801,12 @@ function showToast(msg) {
 }
 
 $("calBtn").addEventListener("click", () => {
-  const end = new Date(evDate.getTime() + 8 * 3600000); // 07:30 – 15:30
+  const end = new Date(evDate.getTime() + 1 * 3600000); // khung giờ mời khách 10:00 – 11:00
   const f = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ky Yeu 12A3//VI","BEGIN:VEVENT",
     `UID:kyyeu-12a3-${evDate.getTime()}@thiep`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(evDate)}`,`DTEND:${f(end)}`,
     `SUMMARY:${INVITE_DATA.suKien.ten} - ${INVITE_DATA.lop}`,
+    `DESCRIPTION:Kính mời đến từ ${INVITE_DATA.gioMoi}. Cả lớp chụp từ 07:00 đến 17:30.`,
     `LOCATION:${INVITE_DATA.suKien.diaDiem} - ${INVITE_DATA.suKien.diaChi}`,
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
@@ -700,6 +835,7 @@ $("rsvpForm").addEventListener("submit", async e => {
   showToast("Đang gửi...");
   const payload = {
     code: codeParam || "Không mã",
+    from: inviter || "",
     name,
     status: document.querySelector('input[name="status"]:checked').value,
     message: $("rsvpMessage").value.trim()
@@ -714,7 +850,7 @@ $("rsvpForm").addEventListener("submit", async e => {
       return;
     }
   }
-  showToast("Đã gửi! Hẹn gặp bạn nhé 🎓");
+  showToast("Đã gửi! Hẹn gặp lại 🎓");
   btn.disabled = false;
   setTimeout(() => { goToSlide(5); toss(14); }, 800);
 });
