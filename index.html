@@ -10,8 +10,8 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Thiệp mời chụp kỷ yếu lớp 12A3 – THPT Xuân Khanh">
 <meta property="og:description" content="Ngày 24/01/2027 · Nguyễn Quang Trụ thân mời mọi người đến chung vui 🎓">
-<meta property="og:image" content="https://hoctaptru-tech.github.io/kyyeucuatru/og-image.jpg">
-<meta property="og:image:secure_url" content="https://hoctaptru-tech.github.io/kyyeucuatru/og-image.jpg">
+<meta property="og:image" content="https://kyyeucuatru.hoctaptru.workers.dev/og-image.jpg">
+<meta property="og:image:secure_url" content="https://kyyeucuatru.hoctaptru.workers.dev/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thiệp mời chụp kỷ yếu lớp 12A3 – THPT Xuân Khanh">
 <meta name="twitter:description" content="Ngày 24/01/2027 · Nguyễn Quang Trụ thân mời mọi người đến chung vui 🎓">
-<meta name="twitter:image" content="https://hoctaptru-tech.github.io/kyyeucuatru/og-image.jpg">
+<meta name="twitter:image" content="https://kyyeucuatru.hoctaptru.workers.dev/og-image.jpg">
 <meta name="theme-color" content="#0b0c10">
 
 <script src="https://cdn.tailwindcss.com"></script>
@@ -511,7 +511,7 @@ const GUEST_DB = {
 };
 
 // Google Apps Script nhận lời chúc (để trống nếu chưa dùng)
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkChapmBjMbqkHCg21EprrDHFQbY9nn34qiORrJizzCHCkg59XeZ5wHYlvpFM69hPSxg/exec";
+const GOOGLE_SCRIPT_URL = "/api"; // cổng do Cloudflare Worker xử lý, link Apps Script được giấu ở phía Worker
 
 const $ = id => document.getElementById(id);
 // Người mời: lấy từ link ?from=Tên (mỗi bạn trong lớp tự gửi link riêng của mình)
