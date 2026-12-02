@@ -66,7 +66,44 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(212,175,55,.2),0 4px 15px rgba(0,0,0,.6)}}
 .envelope:hover .wax-seal{transform:translate(-50%,-50%) scale(1.1)}
 .envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open{transform:translateY(120px) scale(.8);opacity:0;pointer-events:none}
+.envelope.open{pointer-events:none}
+.envelope.open .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.2);animation:none;transition:opacity .3s,transform .35s}
+.env-cap{transition:opacity .3s}
+.envelope.open .env-cap{opacity:0}
+.env-card{position:absolute;left:50%;top:16%;width:34%;height:70%;margin-left:-17%;z-index:2;border-radius:8px;
+  background:linear-gradient(160deg,#fff6d8,#f0d36a 55%,#d4af37);color:#1a1d28;
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:16%;text-align:center;
+  box-shadow:0 -6px 18px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.4);
+  opacity:0;transform:translateY(12%) scale(.9);
+  transition:transform 1s cubic-bezier(.22,1,.36,1) var(--d),opacity .2s linear var(--d)}
+.env-card b{font-size:30px;line-height:1;font-weight:400}
+.env-card span{font:700 10px/1.2 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4b3a10;padding:0 4px}
+.envelope.open .env-card{opacity:1;transform:translate(var(--x),-72%) rotate(var(--r))}
+/* chọn thẻ đầu tiên: 3 thẻ còn lại lùi xuống, thẻ đầu phóng to bằng đúng trang đầu (kích thước tính bằng JS) */
+.envelope.pick .env-card:not(.is-first){opacity:0!important;transform:translate(var(--x),-35%) rotate(var(--r)) scale(.8)!important;transition:transform .6s ease,opacity .45s ease!important}
+.envelope.pick{background:transparent!important;border-color:transparent!important;box-shadow:none!important;transition:background .6s,border-color .6s,box-shadow .6s!important}
+.envelope.pick .envelope-flap,.envelope.pick .envelope-pocket{opacity:0;transition:opacity .5s}
+#envelopeScreen.picking>*:not(#envelopeObj):not(.rays){opacity:0;transition:opacity .5s}
+/* thẻ đầu tiên "biến hình": phóng to, đổi từ vàng sang nền tối và trở thành chính trang đầu */
+.morph{position:fixed;z-index:45;border-radius:8px;background:rgba(18,20,29,.96);border:1px solid rgba(212,175,55,.3);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:16%;pointer-events:none;
+  box-shadow:0 15px 35px rgba(0,0,0,.6),0 0 20px rgba(212,175,55,.1);
+  --e:cubic-bezier(.65,0,.25,1);
+  transition:left .95s var(--e),top .95s var(--e),width .95s var(--e),height .95s var(--e),transform .95s var(--e),border-radius .95s var(--e),opacity .45s ease}
+.morph .mg{position:absolute;inset:0;background:linear-gradient(160deg,#fff6d8,#f0d36a 55%,#d4af37);transition:opacity .7s ease .15s}
+.morph b,.morph span{position:relative;transition:opacity .25s}
+.morph b{font-size:30px;line-height:1;font-weight:400}
+.morph span{font:700 10px/1.2 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4b3a10;padding:0 4px}
+.morph.go .mg,.morph.go b,.morph.go span{opacity:0}
+.morph.fade{opacity:0}
+/* trang đầu phóng to dần từ giữa màn hình khi vừa mở thiệp */
+.slide-container.intro-zoom{transform:scale(.96)!important;opacity:0!important;transition:none!important}
+.slide-container.active.intro-go{transition:transform .7s ease-out,opacity .55s ease!important}
+/* chế độ nhẹ (máy bật giảm chuyển động): thẻ hiện ra bằng cách mờ dần, không bay */
+#envelopeScreen.calm .env-card{transition:opacity .5s linear var(--d)}
+#envelopeScreen.calm .envelope.cards-out .env-card{transform:translate(var(--x),-72%) rotate(var(--r));transition:opacity .5s ease}
+/* phong bì mờ dần để trang nội dung hiện ra */
+#envelopeScreen.leave{opacity:0;transform:translateY(-16px) scale(1.04);pointer-events:none;transition:opacity .7s ease,transform .7s ease}
 
 /* Slide */
 .slide-container{opacity:0;transform:scale(.95) translateY(20px);pointer-events:none;visibility:hidden;
@@ -206,7 +243,7 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .tick{animation:tick .35s ease}
 @keyframes tick{40%{transform:scale(1.25);color:#fff3a1}}
 .glass-card{transition:transform .15s ease-out}
-@media(prefers-reduced-motion:reduce){.envelope,.rays,.shine::after,.gold-shimmer{animation:none}}
+@media(prefers-reduced-motion:reduce){.rays,.shine::after,.gold-shimmer{animation:none}}
 </style>
 </head>
 <body class="relative bg-dark-900 text-gray-100 h-[100dvh] w-screen overflow-hidden flex flex-col justify-between">
@@ -280,11 +317,15 @@ body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     </div>
     <div id="envelopeObj" class="envelope flex flex-col items-center justify-center">
       <div class="envelope-flap"></div>
+      <div class="env-card" style="--x:-105%;--r:-14deg;--d:.55s" aria-hidden="true"><b>💌</b><span>Lời mời</span></div>
+      <div class="env-card" style="--x:-35%;--r:-5deg;--d:.80s" aria-hidden="true"><b>📍</b><span>Thông tin</span></div>
+      <div class="env-card" style="--x:35%;--r:5deg;--d:1.05s" aria-hidden="true"><b>📸</b><span>Album</span></div>
+      <div class="env-card" style="--x:105%;--r:14deg;--d:1.30s" aria-hidden="true"><b>✅</b><span>Xác nhận</span></div>
       <div class="envelope-pocket"></div>
       <button id="openEnvelopeBtn" type="button" class="wax-seal group" aria-label="Mở thiệp mời">
         <span class="text-dark-900 text-xl" aria-hidden="true">🎓</span>
       </button>
-      <div class="absolute bottom-4 z-10 text-center w-full px-4">
+      <div class="env-cap absolute bottom-4 z-10 text-center w-full px-4">
         <p class="font-cinzel text-[11px] tracking-widest text-gold/90 uppercase">Thiệp mời chụp ảnh kỷ yếu · <span class="lop"></span></p>
         <p class="text-[10px] text-gray-400 mt-0.5">Chạm vào con dấu để tung mũ & mở thiệp</p>
       </div>
@@ -724,18 +765,67 @@ function goToSlide(n) {
 }
 
 let opened = false;
+function showNav() {
+  $("navFooter").classList.remove("opacity-0", "pointer-events-none");
+  $("progressContainer").classList.remove("opacity-0", "pointer-events-none");
+}
+function showFirst() {            // hiện trang đầu bằng cách phóng to dần
+  const sl = $("slide0");
+  showNav(); goToSlide(0);        // goToSlide đặt lại class nên thêm intro-zoom sau nó
+  sl.classList.add("intro-zoom");
+  void sl.offsetWidth;            // chốt trạng thái nhỏ trước khi phóng to
+  sl.classList.add("intro-go");
+  sl.classList.remove("intro-zoom");
+  setTimeout(() => sl.classList.remove("intro-go"), 900);
+}
+function pickFirst() {           // thẻ đầu tiên được chọn: biến hình thành chính trang đầu
+  const env = $("envelopeObj"), first = env.querySelector(".env-card"), sl = $("slide0");
+  first.classList.add("is-first");
+  // đo đúng vị trí/kích thước trang đầu khi đã hiện (bỏ hiệu ứng thu nhỏ tạm thời của trang ẩn)
+  sl.style.transition = "none"; sl.style.transform = "none";
+  const t = sl.querySelector(".slide-card").getBoundingClientRect();
+  sl.style.transform = ""; void sl.offsetWidth; sl.style.transition = "";
+  const fr = first.getBoundingClientRect(), w = first.offsetWidth, h = first.offsetHeight;
+  const cx = fr.left + fr.width / 2, cy = fr.top + fr.height / 2;
+  const m = document.createElement("div");
+  m.className = "morph";
+  m.innerHTML = '<i class="mg"></i>' + first.innerHTML;
+  m.style.cssText = `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;transform:rotate(${first.style.getPropertyValue("--r") || "0deg"})`;
+  document.body.appendChild(m);
+  first.style.setProperty("opacity", "0", "important");      // thẻ gốc ẩn đi, bản "biến hình" thay chỗ ngay
+  env.classList.add("pick");
+  $("envelopeScreen").classList.add("picking");
+  void m.offsetWidth;
+  m.classList.add("go");
+  m.style.left = t.left + "px"; m.style.top = t.top + "px"; m.style.width = t.width + "px"; m.style.height = t.height + "px";
+  m.style.transform = "rotate(0deg)"; m.style.borderRadius = "16px";
+  return m;
+}
 function openInvite() {
   if (opened) return;
   opened = true;
-  $("envelopeObj").classList.add("open");
+  const scr = $("envelopeScreen"), env = $("envelopeObj");
+  env.classList.add("open");                 // con dấu tan, nắp mở, 4 thẻ chui ra khỏi phong bì
   toss(18);
   startMusic();
-  setTimeout(() => {
-    $("envelopeScreen").style.display = "none";
-    $("navFooter").classList.remove("opacity-0", "pointer-events-none");
-    $("progressContainer").classList.remove("opacity-0", "pointer-events-none");
-    goToSlide(0);
-  }, 750);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;   // máy bật giảm chuyển động: vẫn cho xem 4 thẻ nhưng nhẹ nhàng
+  if (calm) scr.classList.add("calm");
+  // 0 – 2,3 s: 4 thẻ lần lượt chui ra, xòe quạt · giữ ~0,7 s · thẻ đầu được chọn và phóng to · nội dung hiện ra
+  const T = [];
+  const finish = () => { T.forEach(clearTimeout); document.querySelectorAll(".morph").forEach(x => x.remove()); scr.style.display = "none"; showFirst(); };
+  if (calm) {
+    T.push(setTimeout(() => env.classList.add("cards-out"), 2600));
+    T.push(setTimeout(() => scr.classList.add("leave"), 3100));
+    T.push(setTimeout(showFirst, 3400));
+    T.push(setTimeout(() => { scr.style.display = "none"; }, 4000));
+  } else {
+    let first;
+    T.push(setTimeout(() => { first = pickFirst(); }, 3000));          // chọn thẻ đầu, phóng to
+    T.push(setTimeout(showFirst, 3750));                               // nội dung trang đầu hiện ra trong chính thẻ đó
+    T.push(setTimeout(() => first && first.classList.add("fade"), 3950));  // bản "biến hình" nhường chỗ cho trang thật (giống hệt)
+    T.push(setTimeout(() => { first && first.remove(); scr.style.display = "none"; }, 4600));
+  }
+  setTimeout(() => scr.addEventListener("click", finish, { once: true }), 600);  // chạm lần nữa để bỏ qua
 }
 $("envelopeObj").addEventListener("click", openInvite);
 
