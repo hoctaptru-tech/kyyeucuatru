@@ -609,7 +609,6 @@ $("mainAvatar").src = INVITE_DATA.anhChinh;
     place();
     requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("show")));
     btn.setAttribute("aria-expanded", "true"); caret.style.transform = "rotate(180deg)";
-    const first = menu.querySelector(".map-opt:not([style*='none'])"); if (first && document.activeElement === btn) setTimeout(() => {}, 0);
   }
   function close(refocus) {
     menu.classList.remove("show");
@@ -707,8 +706,12 @@ function setMusicUI(on) {
 function startMusic() {
   if (INVITE_DATA.nhacNen) {
     if (!audioEl) { audioEl = new Audio(INVITE_DATA.nhacNen); audioEl.loop = true; }
-    audioEl.play().catch(() => {});
-    setMusicUI(true);
+    const p = audioEl.play();
+    if (p && p.then) {
+      p.then(() => setMusicUI(!audioEl.paused)).catch(() => setMusicUI(false));
+    } else {
+      setMusicUI(true);
+    }
     return;
   }
   try {
@@ -771,6 +774,7 @@ function showNav() {
 }
 function showFirst() {            // hiện trang đầu bằng cách phóng to dần
   const sl = $("slide0");
+  $("envelopeScreen").style.pointerEvents = "none";
   showNav(); goToSlide(0);        // goToSlide đặt lại class nên thêm intro-zoom sau nó
   sl.classList.add("intro-zoom");
   void sl.offsetWidth;            // chốt trạng thái nhỏ trước khi phóng to
@@ -812,20 +816,34 @@ function openInvite() {
   if (calm) scr.classList.add("calm");
   // 0 – 2,3 s: 4 thẻ lần lượt chui ra, xòe quạt · giữ ~0,7 s · thẻ đầu được chọn và phóng to · nội dung hiện ra
   const T = [];
-  const finish = () => { T.forEach(clearTimeout); document.querySelectorAll(".morph").forEach(x => x.remove()); scr.style.display = "none"; showFirst(); };
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    T.forEach(clearTimeout);
+    document.querySelectorAll(".morph").forEach(x => x.remove());
+    scr.style.display = "none";
+    showFirst();
+  };
+  const revealFirst = () => {
+    if (finished) return;
+    finished = true;
+    scr.removeEventListener("click", finish);
+    showFirst();
+  };
   if (calm) {
     T.push(setTimeout(() => env.classList.add("cards-out"), 2600));
     T.push(setTimeout(() => scr.classList.add("leave"), 3100));
-    T.push(setTimeout(showFirst, 3400));
+    T.push(setTimeout(revealFirst, 3400));
     T.push(setTimeout(() => { scr.style.display = "none"; }, 4000));
   } else {
     let first;
     T.push(setTimeout(() => { first = pickFirst(); }, 3000));          // chọn thẻ đầu, phóng to
-    T.push(setTimeout(showFirst, 3750));                               // nội dung trang đầu hiện ra trong chính thẻ đó
+    T.push(setTimeout(revealFirst, 3750));                             // nội dung trang đầu hiện ra trong chính thẻ đó
     T.push(setTimeout(() => first && first.classList.add("fade"), 3950));  // bản "biến hình" nhường chỗ cho trang thật (giống hệt)
     T.push(setTimeout(() => { first && first.remove(); scr.style.display = "none"; }, 4600));
   }
-  setTimeout(() => scr.addEventListener("click", finish, { once: true }), 600);  // chạm lần nữa để bỏ qua
+  T.push(setTimeout(() => { if (!finished) scr.addEventListener("click", finish, { once: true }); }, 600));  // chạm lần nữa để bỏ qua
 }
 $("envelopeObj").addEventListener("click", openInvite);
 
@@ -890,14 +908,20 @@ albumEl.addEventListener("scroll", () => requestAnimationFrame(updateAlbum), { p
 // ===== 7. ĐẾM NGƯỢC =====
 const target = evDate.getTime();
 const rings = document.querySelectorAll(".rg .fg");
+let cdTimer = null;
 function tick() {
   const diff = Math.max(0, target - Date.now());
   const v = [Math.floor(diff / 864e5), Math.floor(diff % 864e5 / 36e5), Math.floor(diff % 36e5 / 6e4), Math.floor(diff % 6e4 / 1e3)];
   ["cdD","cdH","cdM","cdS"].forEach((id, i) => $(id).textContent = String(v[i]).padStart(2, "0"));
   rings.forEach((c, i) => c.style.strokeDashoffset = 1 - Math.min(1, v[i] / (Number(c.dataset.max) || 60)));
+  if (diff === 0) {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    return;
+  }
   const sEl = $("cdS"); sEl.classList.remove("tick"); void sEl.offsetWidth; sEl.classList.add("tick");
 }
-tick(); setInterval(tick, 1000);
+tick();
+if (target > Date.now()) cdTimer = setInterval(tick, 1000);
 
 // ===== 8. LƯU LỊCH, CHIA SẺ, GỬI LỜI CHÚC =====
 function showToast(msg) {
@@ -920,7 +944,7 @@ $("calBtn").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url; a.download = "ky-yeu-12a3.ics"; a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
   showToast("Đã tạo file lịch, mở để lưu nhé!");
 });
 
@@ -950,8 +974,18 @@ $("rsvpForm").addEventListener("submit", async e => {
   };
   if (GOOGLE_SCRIPT_URL) {
     try {
-      // Apps Script lưu vào Google Sheet và báo về cho chủ thiệp (email / Telegram)
-      await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      const sameOrigin = GOOGLE_SCRIPT_URL.startsWith("/");
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: sameOrigin ? "same-origin" : "no-cors",
+        headers: { "Content-Type": sameOrigin ? "application/json" : "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      if (sameOrigin) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json().catch(() => null);
+        if (!data || data.status !== "success") throw new Error((data && data.message) || "API error");
+      }
     } catch (_) {
       showToast("Chưa gửi được, kiểm tra mạng rồi thử lại nhé");
       btn.disabled = false;
